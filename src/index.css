@@ -1,0 +1,470 @@
+/* ============================================================
+   🎂 Birthday Surprise — Global Styles
+   Mobile-first design | Warm, elegant, emotional palette
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Dancing+Script:wght@500;600;700&display=swap');
+
+/* ── Design Tokens ───────────────────────────────────────── */
+:root {
+  --cream: #fdf6f0;
+  --blush: #f9e4e4;
+  --pink: #f4b8c1;
+  --rose: #e8899a;
+  --peach: #f5cba7;
+  --champagne: #f0d9b5;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --brown: #5c3d2e;
+  --brown-light: #8b5e4a;
+  --white: #ffffff;
+  --overlay-dark: rgba(30, 15, 10, 0.45);
+  --overlay-soft: rgba(30, 15, 10, 0.25);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-hand: 'Dancing Script', cursive;
+
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* ── Full-screen Section Base ────────────────────────────── */
+.section-full {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Background Images ───────────────────────────────────── */
+.bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  transition: transform 8s ease-out;
+}
+
+.bg-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.overlay-dark {
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 15, 10, 0.3) 0%,
+    rgba(30, 15, 10, 0.55) 60%,
+    rgba(30, 15, 10, 0.7) 100%
+  );
+}
+
+.overlay-soft {
+  background: linear-gradient(
+    160deg,
+    rgba(30, 15, 10, 0.15) 0%,
+    rgba(30, 15, 10, 0.5) 100%
+  );
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.heading-serif {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.text-hand {
+  font-family: var(--font-hand);
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ── Button Styles ───────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  color: white;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 24px rgba(200, 100, 120, 0.35), 0 0 0 0 rgba(200, 100, 120, 0.4);
+  transition: transform 0.2s var(--transition-spring), box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 32px rgba(200, 100, 120, 0.45);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.9);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.08);
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.7);
+}
+
+/* ── Pulse Animation ─────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 4px 24px rgba(200, 100, 120, 0.35), 0 0 0 0 rgba(200, 100, 120, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 32px rgba(200, 100, 120, 0.55), 0 0 0 12px rgba(200, 100, 120, 0);
+  }
+}
+
+.pulse-animate {
+  animation: pulse-glow 2.2s ease-in-out infinite;
+}
+
+/* ── Floating Particles ──────────────────────────────────── */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+  opacity: 0;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ── Floating Hearts ─────────────────────────────────────── */
+.hearts-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -2rem;
+  animation: float-heart linear infinite;
+  font-size: 1.2rem;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(244, 184, 193, 0.6));
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(0) scale(0.8) rotate(-10deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  85% { opacity: 0.4; }
+  100% {
+    transform: translateY(-100vh) scale(1.1) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+/* ── Sparkles ────────────────────────────────────────────── */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: sparkle-anim ease-in-out infinite;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+@keyframes sparkle-anim {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+/* ── Gift Box ────────────────────────────────────────────── */
+.gift-box {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+}
+
+@keyframes gentle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.gift-bob {
+  animation: gentle-bob 3s ease-in-out infinite;
+}
+
+/* ── Confetti ────────────────────────────────────────────── */
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+  opacity: 0;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── Progress Dots ───────────────────────────────────────── */
+.progress-dots {
+  position: fixed;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 100;
+}
+
+.progress-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.progress-dot.active {
+  background: white;
+  transform: scale(1.5);
+  box-shadow: 0 0 6px rgba(255,255,255,0.6);
+}
+
+/* ── Photo Card ──────────────────────────────────────────── */
+.photo-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--champagne);
+  box-shadow: 0 8px 32px rgba(90, 50, 30, 0.18);
+}
+
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  color: rgba(90, 50, 30, 0.45);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 12px;
+  position: relative;
+}
+
+/* ── Letter Card ─────────────────────────────────────────── */
+.letter-card {
+  background: linear-gradient(145deg, #fdf8f2, #fef3e8);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow:
+    0 2px 0 #e8d5b0,
+    0 4px 0 rgba(200, 160, 100, 0.2),
+    0 12px 48px rgba(90, 50, 30, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  position: relative;
+  border: 1px solid rgba(200, 160, 100, 0.2);
+}
+
+.letter-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 20px 20px 0 0;
+  opacity: 0.6;
+}
+
+/* ── Wishes ──────────────────────────────────────────────── */
+.wish-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(255,255,255,0.12);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+}
+
+/* ── Scroll Hint ─────────────────────────────────────────── */
+@keyframes scroll-hint-bounce {
+  0%, 100% { transform: translateY(0) translateX(-50%); opacity: 0.7; }
+  50% { transform: translateY(6px) translateX(-50%); opacity: 1; }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: scroll-hint-bounce 2s ease-in-out infinite;
+  z-index: 10;
+}
+
+/* ── Glow ────────────────────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.glow-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 184, 193, 0.4);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ── Reduced Motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 0; }
